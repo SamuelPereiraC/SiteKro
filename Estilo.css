@@ -1,0 +1,136 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: linear-gradient(135deg, #ffb3ba, #ffdfba, #ffffba, #baffc9, #bae1ff);
+    background-size: 400% 400%;
+    animation: gradient 12s ease infinite;
+    overflow: hidden;
+    font-family: 'Comic Sans MS', sans-serif;
+  }
+  
+  @keyframes gradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  
+  h1 {
+    color: #fff;
+    text-shadow: 2px 2px 5px #0004;
+    font-size: 2.5rem;
+    margin-bottom: 30px;
+    transition: opacity 1s ease;
+  }
+  
+  #balloon {
+    width: 150px;
+    height: 150px;
+    background: radial-gradient(circle at 40% 30%, #ff8080, #ff0000 70%);
+    border-radius: 50%;
+    position: relative;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+    box-shadow: inset -8px -10px 15px rgba(0,0,0,0.15),
+                0 5px 15px rgba(0,0,0,0.1);
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+  
+  #balloon::after {
+    content: '';
+    position: absolute;
+    bottom: -70px;
+    left: 50%;
+    width: 2px;
+    height: 70px;
+    background: repeating-linear-gradient(
+      to bottom,
+      white 0,
+      white 4px,
+      transparent 4px,
+      transparent 8px
+    );
+    transform: translateX(-50%) rotate(5deg);
+    animation: wave 2s ease-in-out infinite;
+    border-radius: 2px;
+  }
+
+  @keyframes wave {
+    0%, 100% {
+      transform: translateX(-50%) rotate(5deg);
+    }
+    50% {
+      transform: translateX(-50%) rotate(-5deg);
+    }
+  }
+
+  .confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: red;
+    opacity: 0.8;
+    animation: fall 2s linear forwards;
+  }
+  
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0); opacity: 1; }
+    100% { transform: translateY(300px) rotate(720deg); opacity: 0; }
+  }
+  
+  #secret {
+    position: absolute;
+    bottom: 20px;
+    font-size: 14px;
+    color: #0008;
+    cursor: pointer;
+    user-select: none;
+  }
+  
+  #message {
+    opacity: 0;
+    font-size: 1.2rem;
+    color: #fff;
+    margin-top: 20px;
+    transition: opacity 1s ease;
+    text-shadow: 1px 1px 4px #0006;
+  }
+  
+  #secretMessage {
+    display: none;
+    position: absolute;
+    bottom: 80px;
+    background: #ffffffdd;
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 2px 8px #0004;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #d00000;
+    white-space: pre-line;
+    text-align: center;
+    animation: fadeIn 0.5s ease forwards;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* ===== Efeito de fade-in suave ===== */
+.fade-in {
+  opacity: 0;
+  animation: aparecer 2s ease forwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
